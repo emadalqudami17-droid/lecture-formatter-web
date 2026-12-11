@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منسق المحاضرات الدراسية</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --primary: #1a3a6b;
+      --primary-hover: #132b50;
+      --accent: #c49d2c;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1d5db;
+      --success-bg: #ecfdf5;
+      --success-text: #065f46;
+      --error-bg: #fef2f2;
+      --error-text: #991b1b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+      border-top: 5px solid var(--primary);
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.5rem;
+      color: var(--primary);
+    }
+
+    .subtitle {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    input[type="text"],
+    input[type="url"],
+    input[type="file"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+
+    textarea {
+      min-height: 170px;
+      resize: vertical;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 14px 0 20px;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    button {
+      padding: 11px 18px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: #e5e7eb;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #d1d5db;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .status {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      display: none;
+      white-space: pre-wrap;
+    }
+
+    .status.info {
+      display: block;
+      background: #eff6ff;
+      color: #1e40af;
+    }
+
+    .status.success {
+      display: block;
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .status.error {
+      display: block;
+      background: var(--error-bg);
+      color: var(--error-text);
+    }
+
+    .preview-box {
+      margin-top: 20px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fafafa;
+      display: none;
+      white-space: pre-wrap;
+      max-height: 420px;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>منسق المحاضرات الدراسية</h1>
+    <p class="subtitle">تنسيق النصوص وملفات Word (.docx) وتصديرها بصيغة Word منسقة</p>
+
+    <form id="formatterForm">
+      <div class="form-group">
+        <label for="apiUrl">رابط الـ API (Vercel)</label>
+        <input
+          type="url"
+          id="apiUrl"
+          name="apiUrl"
+          value="https://lecture-formatter-web.vercel.app"
+          required
+        />
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="summaryMode">وضع التلخيص / التنسيق</label>
+          <select id="summaryMode" name="summary_mode">
+            <option value="structured">تنسيق منظم كامل</option>
+            <option value="concise">ملخص مركّز</option>
+            <option value="detailed">شرح وتفصيل منظم</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="placement">موضع التلخيص / الملاحظات</label>
+          <select id="placement" name="placement">
+            <option value="top">في البداية</option>
+            <option value="bottom">في النهاية</option>
+            <option value="inline">ضمن الأقسام</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="lectureText">نص المحاضرة</label>
+        <textarea
+          id="lectureText"
+          name="text"
+          placeholder="الصق نص المحاضرة هنا أو ارفع ملف .docx / .txt بالأسفل..."
+        ></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="lectureFile">أو ارفع ملف محاضرة (.docx أو .txt)</label>
+        <input
+          type="file"
+          id="lectureFile"
+          name="file"
+          accept=".docx,.txt,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain"
+        />
+      </div>
+
+      <div class="checkbox-row">
+        <input type="checkbox" id="strictFacts" name="strict_facts" checked />
+        <label for="strictFacts" style="margin: 0;">الالتزام الصارم بالحقائق والمعلومات الواردة دون إضافة خارجية</label>
+      </div>
+
+      <div class="actions">
+        <button type="submit" id="formatBtn" class="btn-primary">تنسيق المحاضرة</button>
+        <button type="button" id="downloadDocxBtn" class="btn-secondary">تحميل ملف Word (.docx)</button>
+        <button type="button" id="checkHealthBtn" class="btn-secondary">فحص حالة الـ API</button>
+      </div>
+    </form>
+
+    <div id="statusBox" class="status"></div>
+    <div id="previewBox" class="preview-box"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
